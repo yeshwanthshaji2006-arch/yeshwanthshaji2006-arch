@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72">
+<style>
+.s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif; }
+.m { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+.pulse { fill: none; stroke-dasharray: 10 220; stroke-linecap: round; animation: flow 5s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 230; } to { stroke-dashoffset: 0; } }
+
+</style>
+<defs>
+  <radialGradient id="halo" cx="0.85" cy="0.1" r="0.7"><stop offset="0" stop-color="#5eead4" stop-opacity="0.10"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#1f3346" stop-opacity="0"/><stop offset="0.35" stop-color="#1f3346"/></linearGradient>
+</defs>
+
+<text class="m" x="0" y="46" font-size="15" fill="#5eead4" font-weight="600" text-anchor="start" letter-spacing="1" >04</text>
+<text class="s" x="40" y="46" font-size="28" fill="#e8eef6" font-weight="700" text-anchor="start" letter-spacing="-0.3" >Activity</text>
+<path d="M246.4 40 H1050 L1070 20 H1188" fill="none" stroke="#1e2a3f" stroke-width="1.5"/>
+<path d="M246.4 40 H1050 L1070 20 H1188" class="pulse" stroke="#5eead4" stroke-width="1.5" style="animation-duration:6s"/>
+<circle cx="246.4" cy="40" r="3.5" fill="#0b1220" stroke="#5eead4" stroke-width="1.5"/>
+<circle cx="1188" cy="20" r="3.5" fill="#0b1220" stroke="#5eead4" stroke-width="1.5"/>
+</svg>

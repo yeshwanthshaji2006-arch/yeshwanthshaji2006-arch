@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="244" viewBox="0 0 1200 244">
+<style>
+.s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif; }
+.m { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+.pulse { fill: none; stroke-dasharray: 10 220; stroke-linecap: round; animation: flow 5s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 230; } to { stroke-dashoffset: 0; } }
+
+</style>
+<defs>
+  <radialGradient id="halo" cx="0.85" cy="0.1" r="0.7"><stop offset="0" stop-color="#5eead4" stop-opacity="0.10"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#1f3346" stop-opacity="0"/><stop offset="0.35" stop-color="#1f3346"/></linearGradient>
+</defs>
+
+<path d="M26 22 H938" fill="none" stroke="#1e2a3f" stroke-width="1.5"/>
+<path d="M26 22 H938" class="pulse" stroke="#5eead4" stroke-width="1.5" style="animation-duration:7s"/>
+<path d="M26 22 V60" stroke="#1e2a3f" stroke-width="1.5"/>
+<circle cx="26" cy="22" r="4" fill="#0b1220" stroke="#5eead4" stroke-width="1.5"/>
+<text class="m" x="40" y="66" font-size="12.5" fill="#5eead4" font-weight="600" text-anchor="start" letter-spacing="1.5" >LANGUAGES</text>
+<rect x="26" y="88" width="33.9" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="42.95" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >C</text>
+<rect x="67.9" y="88" width="49.7" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="92.75" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >C++</text>
+<rect x="125.60000000000001" y="88" width="57.6" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="154.4" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Java</text>
+<rect x="191.2" y="88" width="73.4" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="227.89999999999998" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Python</text>
+<rect x="26" y="128" width="105.0" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="78.5" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >JavaScript</text>
+<rect x="139.0" y="128" width="105.0" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="191.5" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >TypeScript</text>
+<rect x="26" y="168" width="57.6" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="54.8" y="188" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Dart</text>
+<rect x="91.6" y="168" width="73.4" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="128.3" y="188" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Kotlin</text>
+<path d="M330 22 V60" stroke="#1e2a3f" stroke-width="1.5"/>
+<circle cx="330" cy="22" r="4" fill="#0b1220" stroke="#5eead4" stroke-width="1.5"/>
+<text class="m" x="344" y="66" font-size="12.5" fill="#5eead4" font-weight="600" text-anchor="start" letter-spacing="1.5" >AI &amp; ML</text>
+<rect x="330" y="88" width="65.5" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="362.75" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Keras</text>
+<rect x="403.5" y="88" width="73.4" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="440.2" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >YOLOv8</text>
+<rect x="484.9" y="88" width="97.10000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="533.4499999999999" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >MediaPipe</text>
+<rect x="330" y="128" width="73.4" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="366.7" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >TinyML</text>
+<rect x="411.4" y="128" width="120.80000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="471.79999999999995" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Edge Impulse</text>
+<rect x="330" y="168" width="144.5" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="402.25" y="188" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Computer Vision</text>
+<rect x="482.5" y="168" width="81.30000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="523.15" y="188" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Jupyter</text>
+<rect x="330" y="208" width="65.5" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="362.75" y="228" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Colab</text>
+<path d="M634 22 V60" stroke="#1e2a3f" stroke-width="1.5"/>
+<circle cx="634" cy="22" r="4" fill="#0b1220" stroke="#5eead4" stroke-width="1.5"/>
+<text class="m" x="648" y="66" font-size="12.5" fill="#5eead4" font-weight="600" text-anchor="start" letter-spacing="1.5" >WEB &amp; APP</text>
+<rect x="634" y="88" width="65.5" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="666.75" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >React</text>
+<rect x="707.5" y="88" width="81.30000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="748.15" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Angular</text>
+<rect x="796.8" y="88" width="81.30000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="837.4499999999999" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >FastAPI</text>
+<rect x="634" y="128" width="65.5" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="666.75" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >MySQL</text>
+<rect x="707.5" y="128" width="89.2" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="752.1" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Firebase</text>
+<rect x="804.7" y="128" width="81.30000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="845.35" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Flutter</text>
+<rect x="634" y="168" width="136.60000000000002" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="702.3" y="188" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Android Studio</text>
+<path d="M938 22 V60" stroke="#1e2a3f" stroke-width="1.5"/>
+<circle cx="938" cy="22" r="4" fill="#0b1220" stroke="#5eead4" stroke-width="1.5"/>
+<text class="m" x="952" y="66" font-size="12.5" fill="#5eead4" font-weight="600" text-anchor="start" letter-spacing="1.5" >HARDWARE &amp; CLOUD</text>
+<rect x="938" y="88" width="89.2" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="982.6" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >ESP32-S3</text>
+<rect x="1035.2" y="88" width="81.30000000000001" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="1075.8500000000001" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Arduino</text>
+<rect x="1124.5" y="88" width="49.7" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="1149.35" y="108" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >AWS</text>
+<rect x="938" y="128" width="49.7" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="962.85" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Git</text>
+<rect x="995.7" y="128" width="65.5" height="30" rx="15" fill="#0f1829" stroke="#1e2a3f"/>
+<text class="s" x="1028.45" y="148" font-size="14" fill="#b6c2d2" font-weight="400" text-anchor="middle" letter-spacing="0" >Figma</text>
+</svg>
