@@ -9,10 +9,10 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 FONT = "ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace"
-BG = "#0a0e17"
-CHIP = "#101827"
-CHIP_EDGE = "#2c3a57"
-DOT = "#1a2540"
+BG = "#0d1117"
+CHIP = "#161b22"
+CHIP_EDGE = "#30363d"
+DOT = "#1c2330"
 COPPER = "#d4a24c"
 COPPER_DIM = "#5c4720"
 CYAN = "#00f5ff"
@@ -22,10 +22,12 @@ ORANGE = "#ffa116"
 BLUE = "#7f9cff"
 YELLOW = "#f5d90a"
 TEXT = "#e6edf3"
-MUTED = "#8b98a9"
+MUTED = "#8b949e"
 
 
-def svg(w, h, body, style=""):
+def svg(w, h, body, style="", bg=True):
+    back = (f'<rect width="{w}" height="{h}" rx="16" fill="{BG}"/>'
+            f'<rect width="{w}" height="{h}" rx="16" fill="url(#dots)"/>') if bg else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
 <style>
 text {{ font-family: {FONT}; }}
@@ -41,8 +43,7 @@ text {{ font-family: {FONT}; }}
   <linearGradient id="sig" x1="0" x2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{MAG}"/></linearGradient>
   <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="{w}" height="{h}" rx="16" fill="{BG}"/>
-<rect width="{w}" height="{h}" rx="16" fill="url(#dots)"/>
+{back}
 {body}
 </svg>
 '''
@@ -133,33 +134,46 @@ def header():
     write("header.svg", svg(W, H, "\n".join(b)))
 
 
-# ---------------------------------------------------------------- scope divider
-def scope(name, label, color=CYAN, color2=MAG):
-    W, H = 1200, 96
+# ---------------------------------------------------------------- section header
+def section(name, label, color=CYAN, color2=MAG):
+    """Section title in a small IC package, with two straight PCB traces and
+    a single glowing pulse running out to a via."""
+    W, H = 1200, 80
+    lw = 30 + (len(label) + 3) * 11.9 + 20
+    x0, y0, ch = 10, 20, 40
     b = []
-    for x in range(0, W, 50):
-        b.append(f'<line x1="{x}" y1="10" x2="{x}" y2="{H - 10}" stroke="#121a2c"/>')
-    b.append(f'<line x1="0" y1="{H / 2}" x2="{W}" y2="{H / 2}" stroke="#1e2a44" stroke-dasharray="4 6"/>')
-
-    def wave(fn, phase):
-        pts = []
-        for x in range(0, 2 * W + 1, 4):
-            t = 2 * math.pi * x / 200 + phase
-            pts.append(f"{x},{H / 2 - fn(t):.1f}")
-        return "M" + " L".join(pts)
-
-    sine = wave(lambda t: 20 * math.sin(t) + 6 * math.sin(3 * t), 0)
-    square = wave(lambda t: 14 * math.tanh(6 * math.sin(t)), 1.3)
-    b.append(f'<g class="scroll"><path d="{square}" fill="none" stroke="{color2}" stroke-width="2" opacity="0.45"/>'
-             f'<path d="{sine}" fill="none" stroke="{color}" stroke-width="2.5" filter="url(#glow)"/></g>')
-    # label box
-    lw = len(label) * 10.8 + 40
-    b.append(f'<rect x="24" y="{H / 2 - 20}" width="{lw}" height="40" rx="8" fill="{BG}" stroke="{color}" stroke-width="1.5"/>')
-    b.append(f'<text x="44" y="{H / 2 + 6}" font-size="18" font-weight="700" fill="{TEXT}" letter-spacing="1">{escape(label)}</text>')
-    b.append(f'<text x="{W - 24}" y="26" font-size="11" fill="{MUTED}" text-anchor="end">CH1 2V/div · CH2 1V/div · 1ms/div</text>')
-    style = f".scroll {{ animation: scroll 6s linear infinite; }} @keyframes scroll {{ to {{ transform: translateX(-{W}px); }} }}"
-    write(name, svg(W, H, "\n".join(b), style))
-
+    # traces
+    px = x0 + lw + 14
+    ta = f"M{px} 32 H980 L996 16 H1150"
+    tb = f"M{px} 48 H1020 L1036 64 H1180"
+    for d, col, dur, dl in ((ta, color, 3.2, 0), (tb, color2, 3.8, 1.6)):
+        b.append(f'<path d="{d}" fill="none" stroke="{COPPER_DIM}" stroke-width="2.5" stroke-linejoin="round"/>')
+        b.append(f'<path d="{d}" class="beam" stroke="{col}" stroke-width="3" filter="url(#glow)" '
+                 f'style="animation-duration:{dur}s;animation-delay:-{dl}s"/>')
+    b.append(via(1150, 16))
+    b.append(via(1180, 64))
+    # SMD parts sitting on the traces
+    b.append(f'<rect x="600" y="26" width="30" height="12" rx="2" fill="{CHIP}" stroke="{CHIP_EDGE}"/>'
+             f'<rect x="600" y="26" width="7" height="12" fill="{COPPER}"/><rect x="623" y="26" width="7" height="12" fill="{COPPER}"/>')
+    b.append(f'<rect x="780" y="42" width="24" height="12" rx="2" fill="#3a2f1f" stroke="{CHIP_EDGE}"/>'
+             f'<rect x="780" y="42" width="6" height="12" fill="{COPPER}"/><rect x="798" y="42" width="6" height="12" fill="{COPPER}"/>')
+    # output pads
+    for y in (32, 48):
+        b.append(f'<rect x="{x0 + lw}" y="{y - 4}" width="14" height="8" rx="2" fill="{COPPER}"/>')
+    # top and bottom pins
+    n = int((lw - 24) // 30)
+    for k in range(n):
+        x = x0 + 22 + k * 30
+        b.append(f'<rect x="{x}" y="{y0 - 8}" width="8" height="8" rx="1.5" fill="{COPPER}"/>')
+        b.append(f'<rect x="{x}" y="{y0 + ch}" width="8" height="8" rx="1.5" fill="{COPPER}"/>')
+    # package
+    b.append(f'<rect x="{x0}" y="{y0}" width="{lw}" height="{ch}" rx="7" fill="{CHIP}" stroke="{color}" stroke-width="2" filter="url(#glow)"/>')
+    b.append(f'<circle cx="{x0 + 14}" cy="{y0 + 20}" r="4" fill="{color}" class="blink" style="animation-duration:1.8s"/>')
+    b.append(f'<text x="{x0 + 30}" y="{y0 + 26}" font-size="18" font-weight="700" letter-spacing="1">'
+             f'<tspan fill="{color}">//</tspan><tspan fill="{TEXT}"> {escape(label)}</tspan></text>')
+    style = (".beam { fill: none; stroke-dasharray: 46 1400; stroke-linecap: round; animation: beam linear infinite; }"
+             " @keyframes beam { from { stroke-dashoffset: 1446; } to { stroke-dashoffset: 0; } }")
+    write(name, svg(W, H, "\n".join(b), style, bg=False))
 
 # ---------------------------------------------------------------- project chip cards
 def card(name, ref, title, tagline, desc, tags, metric, accent):
@@ -280,7 +294,7 @@ def testbench():
     lh = 34
     H = 110 + (len(rows) + 2) * lh
     b = []
-    b.append(f'<rect x="0" y="0" width="{W}" height="44" rx="16" fill="#111a2b"/><rect x="0" y="28" width="{W}" height="16" fill="#111a2b"/>')
+    b.append(f'<rect x="0" y="0" width="{W}" height="44" rx="16" fill="#161b22"/><rect x="0" y="28" width="{W}" height="16" fill="#161b22"/>')
     for k, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
         b.append(f'<circle cx="{28 + k * 22}" cy="22" r="7" fill="{c}"/>')
     b.append(f'<text x="{W / 2}" y="27" font-size="13" fill="{MUTED}" text-anchor="middle">test_bench.log — achievements</text>')
@@ -307,10 +321,10 @@ def testbench():
 
 
 header()
-scope("div-projects.svg", "// PROJECTS", CYAN, MAG)
-scope("div-stack.svg", "// TECH STACK", GREEN, CYAN)
-scope("div-achievements.svg", "// ACHIEVEMENTS", COPPER, MAG)
-scope("div-stats.svg", "// ACTIVITY", MAG, CYAN)
+section("div-projects.svg", "PROJECTS", CYAN, MAG)
+section("div-stack.svg", "TECH STACK", GREEN, CYAN)
+section("div-achievements.svg", "ACHIEVEMENTS", COPPER, MAG)
+section("div-stats.svg", "ACTIVITY", MAG, CYAN)
 
 card("card-circuitsight.svg", "U2 · RESEARCH", "CircuitSight", "Can AI models read a circuit diagram?",
      "A benchmark of solver-verified schematic tasks, free-tier model results, and a web app to explore where models get circuits right and wrong.",

@@ -6,6 +6,8 @@ on:
   workflow_dispatch:       # run manually from the Actions tab
   push:
     branches: [main]
+    paths-ignore:
+      - "profile-summary-card-output/**"
 
 permissions:
   contents: write
@@ -24,3 +26,16 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           BRANCH_NAME: main
           UTC_OFFSET: 5.5
+
+      - name: Recolour cards to match the profile (GitHub dark background, cyan/magenta)
+        run: |
+          git pull --rebase origin main
+          mkdir -p profile-summary-card-output/ys
+          for f in profile-summary-card-output/radical/*.svg; do
+            sed -e 's/#141321/#0d1117/gI' -e 's/#fe428e/#e100ff/gI' -e 's/#a9fef7/#00f5ff/gI' \
+              "$f" > "profile-summary-card-output/ys/$(basename "$f")"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-summary-card-output/ys
+          git diff --cached --quiet || { git commit -m "Recolour stats cards"; git push origin main; }

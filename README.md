@@ -89,11 +89,11 @@ open_to:     [ internships, hackathon teams, research collaborations ]
 
 <div align="center">
 
-<img src="./profile-summary-card-output/radical/0-profile-details.svg" width="100%"/>
-<img src="./profile-summary-card-output/radical/1-repos-per-language.svg" width="49%"/>
-<img src="./profile-summary-card-output/radical/2-most-commit-language.svg" width="49%"/>
+<img src="./profile-summary-card-output/ys/0-profile-details.svg" width="100%"/>
+<img src="./profile-summary-card-output/ys/1-repos-per-language.svg" width="49%"/>
+<img src="./profile-summary-card-output/ys/2-most-commit-language.svg" width="49%"/>
 
-<img src="https://streak-stats.demolab.com?user=yeshwanthshaji2006-arch&hide_border=true&background=0a0e17&ring=00F5FF&fire=E100FF&currStreakNum=FFFFFF&currStreakLabel=00F5FF&sideNums=FFFFFF&sideLabels=E100FF&dates=8B98A9&stroke=1A2540" width="49%"/>
+<img src="https://streak-stats.demolab.com?user=yeshwanthshaji2006-arch&hide_border=true&background=0d1117&ring=00F5FF&fire=E100FF&currStreakNum=FFFFFF&currStreakLabel=00F5FF&sideNums=FFFFFF&sideLabels=E100FF&dates=8B98A9&stroke=30363D" width="49%"/>
 <img src="https://leetcard.jacoblin.cool/Yeshwanth1422?theme=dark&font=JetBrains%20Mono&ext=heatmap&border=0" width="49%"/>
 
 <br/><br/>
