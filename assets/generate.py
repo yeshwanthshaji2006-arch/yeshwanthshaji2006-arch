@@ -1,5 +1,5 @@
-"""Generate the profile README graphics: an editorial, professional style
-with light circuit-trace accents. Usage: python generate.py <output_dir>"""
+"""Generate the circuit-board themed SVG assets for the GitHub profile README."""
+import math
 import os
 import sys
 import textwrap
@@ -8,34 +8,41 @@ from html import escape
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
-SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace"
-BG = "#0b1220"
-SURFACE = "#0f1829"
-BORDER = "#1e2a3f"
-TRACE = "#1f3346"
-TEXT = "#e8eef6"
-SOFT = "#b6c2d2"
-MUTED = "#7d8ba1"
-TEAL = "#5eead4"
-AMBER = "#f5b84a"
+FONT = "ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace"
+BG = "#0a0e17"
+CHIP = "#101827"
+CHIP_EDGE = "#2c3a57"
+DOT = "#1a2540"
+COPPER = "#d4a24c"
+COPPER_DIM = "#5c4720"
+CYAN = "#00f5ff"
+MAG = "#e100ff"
+GREEN = "#00ff9c"
+ORANGE = "#ffa116"
+BLUE = "#7f9cff"
+YELLOW = "#f5d90a"
+TEXT = "#e6edf3"
+MUTED = "#8b98a9"
 
 
-def svg(w, h, body, style="", bg=True):
-    back = f'<rect width="{w}" height="{h}" rx="18" fill="{BG}"/>' if bg else ""
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+def svg(w, h, body, style=""):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
 <style>
-.s {{ font-family: {SANS}; }}
-.m {{ font-family: {MONO}; }}
-.pulse {{ fill: none; stroke-dasharray: 10 220; stroke-linecap: round; animation: flow 5s linear infinite; }}
-@keyframes flow {{ from {{ stroke-dashoffset: 230; }} to {{ stroke-dashoffset: 0; }} }}
+text {{ font-family: {FONT}; }}
+@keyframes flow {{ to {{ stroke-dashoffset: -136; }} }}
+@keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.15; }} }}
+@keyframes fadein {{ from {{ opacity: 0; transform: translateX(-8px); }} to {{ opacity: 1; transform: none; }} }}
+.pulse {{ fill: none; stroke-dasharray: 8 60; stroke-linecap: round; animation: flow linear infinite; }}
+.blink {{ animation: blink 1.2s steps(1) infinite; }}
 {style}
 </style>
 <defs>
-  <radialGradient id="halo" cx="0.85" cy="0.1" r="0.7"><stop offset="0" stop-color="{TEAL}" stop-opacity="0.10"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient>
-  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{TRACE}" stop-opacity="0"/><stop offset="0.35" stop-color="{TRACE}"/></linearGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{DOT}"/></pattern>
+  <linearGradient id="sig" x1="0" x2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{MAG}"/></linearGradient>
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-{back}
+<rect width="{w}" height="{h}" rx="16" fill="{BG}"/>
+<rect width="{w}" height="{h}" rx="16" fill="url(#dots)"/>
 {body}
 </svg>
 '''
@@ -46,173 +53,284 @@ def write(name, content):
         f.write(content)
 
 
-def t(x, y, s, size, fill, cls="s", weight=400, anchor="start", spacing=0, extra=""):
-    return (f'<text class="{cls}" x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" '
-            f'text-anchor="{anchor}" letter-spacing="{spacing}" {extra}>{escape(s)}</text>')
+def trace(d, color, dur, delay=0.0):
+    """A dull copper trace with a bright pulse travelling along it."""
+    return (f'<path d="{d}" fill="none" stroke="{COPPER_DIM}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="{d}" class="pulse" stroke="{color}" stroke-width="3" filter="url(#glow)" '
+            f'style="animation-duration:{dur}s;animation-delay:-{delay}s"/>')
 
 
-def node(x, y, r=4, fill=BG, stroke=TEAL):
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+def via(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="6" fill="{BG}" stroke="{COPPER}" stroke-width="2.5"/>'
 
 
-# ------------------------------------------------------------------ header
+# ---------------------------------------------------------------- header
 def header():
-    W, H = 1200, 400
-    b = [f'<rect width="{W}" height="{H}" rx="18" fill="url(#halo)"/>']
-    # light circuit motif, right side only
-    paths = [
-        f"M{W} 70 H1010 L980 100 H890",
-        f"M{W} 110 H1040 L1010 140 H940 L920 160 H850",
-        f"M{W} 150 H1070 L1050 170 H990",
-        f"M{W} 200 H1020 L1000 220 H900",
-        f"M{W} 240 H1090 L1060 270 H1000",
-    ]
-    ends = [(890, 100), (850, 160), (990, 170), (900, 220), (1000, 270)]
-    for i, d in enumerate(paths):
-        b.append(f'<path d="{d}" fill="none" stroke="{TRACE}" stroke-width="1.5"/>')
-        b.append(f'<path d="{d}" class="pulse" stroke="{TEAL}" stroke-width="1.5" stroke-opacity="0.8" '
-                 f'style="animation-duration:{4 + i * 0.9:.1f}s;animation-delay:-{i * 1.3:.1f}s"/>')
-    for x, y in ends:
-        b.append(node(x, y, 3.5, BG, "#2c4a60"))
-    # text block
-    b.append(t(64, 84, "ELECTRONICS & COMMUNICATION ENGINEERING  ·  KPRIET  ·  CLASS OF 2028", 12.5, TEAL, "m", 500, spacing=1.5))
-    b.append(t(60, 160, "Yeshwanth S", 68, TEXT, weight=700, spacing=-1))
-    b.append(t(64, 204, "Building intelligent systems, from the sensor to the screen.", 22, SOFT))
-    b.append(t(64, 238, "AI / ML    ·    Edge AI & TinyML    ·    Embedded systems    ·    Full-stack web", 15, MUTED, "m"))
-    # metric strip
-    b.append(f'<line x1="64" y1="282" x2="{W - 64}" y2="282" stroke="{BORDER}"/>')
-    metrics = [("636", "circuit tasks benchmarked"), ("98.5%", "on-device fault accuracy"),
-               ("600+", "DSA problems solved"), ("8.57", "CGPA")]
-    colw = (W - 128) / 4
-    for i, (num, lbl) in enumerate(metrics):
-        x = 64 + i * colw
-        if i:
-            b.append(f'<line x1="{x - 24}" y1="306" x2="{x - 24}" y2="360" stroke="{BORDER}"/>')
-        b.append(t(x, 336, num, 32, TEXT, weight=700))
-        b.append(t(x, 360, lbl, 13, MUTED, "m"))
+    W, H = 1200, 340
+    cx, cy, cw, ch = 380, 95, 440, 150
+    b = []
+    top_pins = [cx + 30 + i * 38 for i in range(11)]
+    side_pins = [cy + 30 + i * 30 for i in range(4)]
+    # traces from top and bottom pins out to vias
+    # Fan-out without crossings: outer pins turn closest to the chip,
+    # pins nearer the centre turn further away.
+    half = len(top_pins) // 2
+    for i, x in enumerate(top_pins):
+        if i == half:  # centre pin: straight up to a via
+            b.append(trace(f"M{x} {cy - 16} V22", CYAN, 2.4))
+            b.append(via(x, 22))
+            continue
+        k = i if i < half else len(top_pins) - 1 - i  # 0 = outermost
+        dx = -1 if i < half else 1
+        lvl = 68 - k * 12
+        end = (600 + dx * (270 + k * 45))
+        d_top = f"M{x} {cy - 16} V{lvl + 12} L{x + dx * 12} {lvl} H{end}"
+        col = CYAN if i % 2 else MAG
+        b.append(trace(d_top, col, 2.6 + (k % 3) * 0.5, i * 0.37))
+        b.append(via(end, lvl))
+        if dx < 0:  # bottom-left only; bottom-right holds the status line
+            end_b = 600 - 240 - k * 30
+            d_bot = f"M{x} {cy + ch + 16} V{H - lvl - 12} L{x - 12} {H - lvl} H{end_b}"
+            b.append(trace(d_bot, MAG if k % 2 else CYAN, 3.1 + (k % 3) * 0.6, i * 0.53))
+            b.append(via(end_b, H - lvl))
+    for j, y in enumerate(side_pins):
+        L = f"M{cx - 16} {y} H{cx - 70 - j * 18} L{cx - 90 - j * 18} {y + 20} H{60 + j * 30}"
+        R = f"M{cx + cw + 16} {y} H{cx + cw + 70 + j * 18} L{cx + cw + 90 + j * 18} {y + 20} H{W - 60 - j * 30}"
+        b.append(trace(L, CYAN, 3 + j * 0.4, j))
+        b.append(trace(R, MAG, 3.2 + j * 0.4, j * 1.3))
+        b.append(via(60 + j * 30, y + 20))
+        b.append(via(W - 60 - j * 30, y + 20))
+    # chip pins
+    for x in top_pins:
+        b.append(f'<rect x="{x - 5}" y="{cy - 16}" width="10" height="16" rx="2" fill="{COPPER}"/>')
+        b.append(f'<rect x="{x - 5}" y="{cy + ch}" width="10" height="16" rx="2" fill="{COPPER}"/>')
+    for y in side_pins:
+        b.append(f'<rect x="{cx - 16}" y="{y - 5}" width="16" height="10" rx="2" fill="{COPPER}"/>')
+        b.append(f'<rect x="{cx + cw}" y="{y - 5}" width="16" height="10" rx="2" fill="{COPPER}"/>')
+    # chip body
+    b.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="{CHIP}" stroke="url(#sig)" stroke-width="2.5" filter="url(#glow)"/>')
+    b.append(f'<circle cx="{cx + 20}" cy="{cy + 20}" r="5" fill="{CHIP_EDGE}"/>')
+    b.append(f'<text x="{cx + 34}" y="{cy + 25}" font-size="12" fill="{MUTED}">U1 · YS-2006</text>')
+    b.append(f'<text x="{cx + cw - 16}" y="{cy + ch - 14}" font-size="12" fill="{MUTED}" text-anchor="end">KPRIET · ECE · 2028</text>')
+    b.append(f'<text x="600" y="{cy + 80}" font-size="50" font-weight="700" fill="{TEXT}" text-anchor="middle" letter-spacing="4" filter="url(#glow)">YESHWANTH S</text>')
+    b.append(f'<text x="600" y="{cy + 110}" font-size="16" fill="url(#sig)" text-anchor="middle" letter-spacing="2">AI/ML · EDGE AI · EMBEDDED · WEB</text>')
+    # silkscreen + LEDs
+    b.append(f'<text x="28" y="102" font-size="12" fill="{MUTED}" letter-spacing="1">YS-BOARD  REV 2026.12</text>')
+    b.append(f'<text x="{W - 28}" y="102" font-size="12" fill="{MUTED}" text-anchor="end" letter-spacing="1">SENSOR → MODEL → SCREEN</text>')
+    for k, (lbl, col, dur) in enumerate([("PWR", GREEN, 0), ("TX", CYAN, 0.7), ("RX", MAG, 1.1)]):
+        x = 40 + k * 48
+        anim = f' class="blink" style="animation-duration:{dur}s"' if dur else ""
+        b.append(f'<circle cx="{x}" cy="{H - 34}" r="6" fill="{col}" filter="url(#glow)"{anim}/>')
+        b.append(f'<text x="{x + 11}" y="{H - 30}" font-size="11" fill="{MUTED}">{lbl}</text>')
+    # typed status line
+    msg = "&gt; flashing TinyML to ESP32-S3 ... ok"
+    tw = 39 * 8.4
+    tx = W - 40 - tw
+    b.append(f'<clipPath id="type"><rect x="{tx}" y="{H - 50}" height="24" width="0">'
+             f'<animate attributeName="width" values="0;{tw};{tw};0" keyTimes="0;0.45;0.9;1" dur="7s" repeatCount="indefinite"/></rect></clipPath>')
+    b.append(f'<text x="{tx}" y="{H - 31}" font-size="14" fill="{GREEN}" clip-path="url(#type)">{msg}</text>')
+    b.append(f'<rect x="{W - 36}" y="{H - 45}" width="9" height="17" fill="{GREEN}" class="blink"/>')
     write("header.svg", svg(W, H, "\n".join(b)))
 
 
-# ------------------------------------------------------------------ section title
-def section(name, num, title):
-    W, H = 1200, 72
-    tw = len(title) * 13.8
-    x1 = 112 + tw + 24
-    b = [t(0, 46, num, 15, TEAL, "m", 600, spacing=1),
-         t(40, 46, title, 28, TEXT, weight=700, spacing=-0.3),
-         f'<path d="M{x1} 40 H{W - 150} L{W - 130} 20 H{W - 12}" fill="none" stroke="{BORDER}" stroke-width="1.5"/>',
-         f'<path d="M{x1} 40 H{W - 150} L{W - 130} 20 H{W - 12}" class="pulse" stroke="{TEAL}" stroke-width="1.5" style="animation-duration:6s"/>',
-         node(x1, 40, 3.5), node(W - 12, 20, 3.5)]
-    write(name, svg(W, H, "\n".join(b), bg=False))
+# ---------------------------------------------------------------- scope divider
+def scope(name, label, color=CYAN, color2=MAG):
+    W, H = 1200, 96
+    b = []
+    for x in range(0, W, 50):
+        b.append(f'<line x1="{x}" y1="10" x2="{x}" y2="{H - 10}" stroke="#121a2c"/>')
+    b.append(f'<line x1="0" y1="{H / 2}" x2="{W}" y2="{H / 2}" stroke="#1e2a44" stroke-dasharray="4 6"/>')
+
+    def wave(fn, phase):
+        pts = []
+        for x in range(0, 2 * W + 1, 4):
+            t = 2 * math.pi * x / 200 + phase
+            pts.append(f"{x},{H / 2 - fn(t):.1f}")
+        return "M" + " L".join(pts)
+
+    sine = wave(lambda t: 20 * math.sin(t) + 6 * math.sin(3 * t), 0)
+    square = wave(lambda t: 14 * math.tanh(6 * math.sin(t)), 1.3)
+    b.append(f'<g class="scroll"><path d="{square}" fill="none" stroke="{color2}" stroke-width="2" opacity="0.45"/>'
+             f'<path d="{sine}" fill="none" stroke="{color}" stroke-width="2.5" filter="url(#glow)"/></g>')
+    # label box
+    lw = len(label) * 10.8 + 40
+    b.append(f'<rect x="24" y="{H / 2 - 20}" width="{lw}" height="40" rx="8" fill="{BG}" stroke="{color}" stroke-width="1.5"/>')
+    b.append(f'<text x="44" y="{H / 2 + 6}" font-size="18" font-weight="700" fill="{TEXT}" letter-spacing="1">{escape(label)}</text>')
+    b.append(f'<text x="{W - 24}" y="26" font-size="11" fill="{MUTED}" text-anchor="end">CH1 2V/div · CH2 1V/div · 1ms/div</text>')
+    style = f".scroll {{ animation: scroll 6s linear infinite; }} @keyframes scroll {{ to {{ transform: translateX(-{W}px); }} }}"
+    write(name, svg(W, H, "\n".join(b), style))
 
 
-# ------------------------------------------------------------------ project card
-def card(name, eyebrow, title, desc, tags, metric, metric_lbl):
-    W, H = 600, 260
-    x0, y0 = 6, 6
-    cw, ch = W - 12, H - 12
-    b = [f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="16" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.2"/>',
-         f'<path d="M{x0 + 1} 60 V{y0 + 22} Q{x0 + 1} {y0 + 1} {x0 + 22} {y0 + 1}" fill="none" stroke="{TEAL}" stroke-width="2"/>']
-    b.append(t(34, 52, eyebrow, 12, TEAL, "m", 600, spacing=1.5))
-    b.append(t(W - 34, 58, metric, 30, TEXT, weight=700, anchor="end"))
-    b.append(t(W - 34, 80, metric_lbl, 11.5, MUTED, "m", anchor="end"))
-    b.append(t(34, 112, title, 26, TEXT, weight=700, spacing=-0.3))
-    lines = textwrap.wrap(desc, 68)
+# ---------------------------------------------------------------- project chip cards
+def card(name, ref, title, tagline, desc, tags, metric, accent):
+    W, H = 600, 270
+    x0, y0, cw, ch = 40, 30, 520, 210
+    b = []
+    for i in range(6):
+        y = y0 + 22 + i * 33
+        b.append(f'<rect x="{x0 - 16}" y="{y - 4}" width="16" height="8" rx="2" fill="{COPPER}"/>')
+        b.append(f'<rect x="{x0 + cw}" y="{y - 4}" width="16" height="8" rx="2" fill="{COPPER}"/>')
+        b.append(f'<path d="M{x0 - 16} {y} H6" stroke="{COPPER_DIM}" stroke-width="2"/>')
+        b.append(f'<path d="M{x0 + cw + 16} {y} H{W - 6}" stroke="{COPPER_DIM}" stroke-width="2"/>')
+    b.append(f'<path d="M{x0 - 16} {y0 + 22} H6" class="pulse" stroke="{accent}" stroke-width="2" style="animation-duration:2.4s"/>')
+    b.append(f'<path d="M{W - 6} {y0 + ch - 13} H{x0 + cw + 16}" class="pulse" stroke="{accent}" stroke-width="2" style="animation-duration:3.1s"/>')
+    b.append(f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="10" fill="{CHIP}" stroke="{accent}" stroke-opacity="0.7" stroke-width="1.5"/>')
+    b.append(f'<circle cx="{x0 + 24}" cy="{y0 + 24}" r="5" fill="{accent}" filter="url(#glow)" class="blink" style="animation-duration:1.6s"/>')
+    b.append(f'<text x="{x0 + 38}" y="{y0 + 28}" font-size="12" fill="{MUTED}" letter-spacing="1">{ref}</text>')
+    mw = len(metric) * 7.8 + 22
+    b.append(f'<rect x="{x0 + cw - 20 - mw}" y="{y0 + 12}" width="{mw}" height="24" rx="12" fill="{BG}" stroke="{accent}"/>')
+    b.append(f'<text x="{x0 + cw - 20 - mw / 2}" y="{y0 + 28.5}" font-size="13" font-weight="700" fill="{accent}" text-anchor="middle">{escape(metric)}</text>')
+    b.append(f'<text x="{x0 + 24}" y="{y0 + 70}" font-size="24" font-weight="700" fill="{TEXT}">{escape(title)}</text>')
+    b.append(f'<text x="{x0 + 24}" y="{y0 + 94}" font-size="14" fill="{accent}">{escape(tagline)}</text>')
+    lines = textwrap.wrap(desc, 56)
     assert len(lines) <= 3, (name, lines)
     for i, line in enumerate(lines):
-        b.append(t(34, 146 + i * 22, line, 15, SOFT))
-    b.append(f'<line x1="34" y1="{H - 52}" x2="{W - 34}" y2="{H - 52}" stroke="{BORDER}"/>')
-    b.append(t(34, H - 26, "  ·  ".join(tags), 12.5, MUTED, "m"))
-    if name != "card-triageiq.svg":
-        b.append(t(W - 34, H - 26, "View repo →", 12.5, TEAL, "m", anchor="end"))
-    write(name, svg(W, H, "\n".join(b), bg=False))
+        b.append(f'<text x="{x0 + 24}" y="{y0 + 120 + i * 19}" font-size="13.5" fill="{MUTED}">{escape(line)}</text>')
+    tx = x0 + 24
+    for t in tags:
+        tw = len(t) * 7.3 + 18
+        b.append(f'<rect x="{tx}" y="{y0 + ch - 34}" width="{tw}" height="22" rx="5" fill="{BG}" stroke="{CHIP_EDGE}"/>')
+        b.append(f'<text x="{tx + tw / 2}" y="{y0 + ch - 18.5}" font-size="12" fill="{TEXT}" text-anchor="middle">{escape(t)}</text>')
+        tx += tw + 8
+    assert tx < x0 + cw, name
+    write(name, svg(W, H, "\n".join(b)))
 
 
-# ------------------------------------------------------------------ skills grid
-def skills():
-    W = 1200
-    cols = [
-        ("LANGUAGES", ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "Dart", "Kotlin"]),
-        ("AI & ML", ["Keras", "YOLOv8", "MediaPipe", "TinyML", "Edge Impulse", "Computer Vision", "Jupyter", "Colab"]),
-        ("WEB & APP", ["React", "Angular", "FastAPI", "MySQL", "Firebase", "Flutter", "Android Studio"]),
-        ("HARDWARE & CLOUD", ["ESP32-S3", "Arduino", "AWS", "Git", "Figma"]),
-    ]
-    colw = 288
-    gap = 16
+# ---------------------------------------------------------------- skills pinout
+def pinout():
+    W, H = 1200, 620
+    cx, cy, cw, ch = 440, 210, 320, 200
     b = []
-    max_y = 0
-    trace_y = 22
-    xs = [i * (colw + gap) + 6 for i in range(4)]
-    b.append(f'<path d="M{xs[0] + 20} {trace_y} H{xs[-1] + 20}" fill="none" stroke="{BORDER}" stroke-width="1.5"/>')
-    b.append(f'<path d="M{xs[0] + 20} {trace_y} H{xs[-1] + 20}" class="pulse" stroke="{TEAL}" stroke-width="1.5" style="animation-duration:7s"/>')
-    body = []
-    for x, (head, items) in zip(xs, cols):
-        body.append(f'<path d="M{x + 20} {trace_y} V60" stroke="{BORDER}" stroke-width="1.5"/>')
-        body.append(node(x + 20, trace_y, 4))
-        body.append(t(x + 34, 66, head, 12.5, TEAL, "m", 600, spacing=1.5))
-        px, py = x + 20, 88
-        for it in items:
-            pw = len(it) * 7.9 + 26
-            if px + pw > x + colw:
-                px, py = x + 20, py + 40
-            body.append(f'<rect x="{px}" y="{py}" width="{pw}" height="30" rx="15" fill="{SURFACE}" stroke="{BORDER}"/>')
-            body.append(t(px + pw / 2, py + 20, it, 14, SOFT, anchor="middle"))
-            px += pw + 8
-        max_y = max(max_y, py + 30)
-    H = max_y + 6
-    write("skills.svg", svg(W, H, "\n".join(b + body), bg=False))
+    groups = {
+        "left": ("LANGUAGES", CYAN, ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "Dart", "Kotlin"]),
+        "right": ("AI / ML", MAG, ["Keras", "YOLOv8", "MediaPipe", "TinyML", "Edge Impulse", "Computer Vision", "Jupyter", "Colab"]),
+        "top": ("WEB & APP", GREEN, ["React", "Angular", "FastAPI", "MySQL", "Firebase", "Flutter"]),
+        "bottom": ("HARDWARE & TOOLS", COPPER, ["ESP32-S3", "Arduino", "AWS", "Git", "Figma", "Android Studio"]),
+    }
+    pin = 1
+    # left
+    _, col, items = groups["left"]
+    for i, s in enumerate(items):
+        y = cy + 18 + i * 23.5
+        d = f"M{cx} {y} H{cx - 110}"
+        b.append(trace(d, col, 2.2 + i * 0.15, i * 0.4))
+        b.append(f'<rect x="{cx - 14}" y="{y - 4}" width="14" height="8" rx="2" fill="{COPPER}"/>')
+        b.append(f'<circle cx="{cx - 110}" cy="{y}" r="4" fill="{col}"/>')
+        b.append(f'<text x="{cx - 122}" y="{y + 5}" font-size="15" fill="{TEXT}" text-anchor="end">{escape(s)}</text>')
+        b.append(f'<text x="{cx + 10}" y="{y + 4}" font-size="10" fill="{MUTED}">{pin}</text>')
+        pin += 1
+    # bottom
+    _, col, items = groups["bottom"]
+    for i, s in enumerate(items):
+        x = cx + 35 + i * 50
+        b.append(trace(f"M{x} {cy + ch} V{cy + ch + 50}", col, 2 + i * 0.2, i * 0.3))
+        b.append(f'<rect x="{x - 4}" y="{cy + ch}" width="8" height="14" rx="2" fill="{COPPER}"/>')
+        b.append(f'<circle cx="{x}" cy="{cy + ch + 50}" r="4" fill="{col}"/>')
+        b.append(f'<text x="{x + 5}" y="{cy + ch + 62}" font-size="15" fill="{TEXT}" text-anchor="end" transform="rotate(-90 {x + 5} {cy + ch + 62})">{escape(s)}</text>')
+        b.append(f'<text x="{x}" y="{cy + ch - 10}" font-size="10" fill="{MUTED}" text-anchor="middle">{pin}</text>')
+        pin += 1
+    # right (numbered bottom to top, like a real DIP/QFP)
+    _, col, items = groups["right"]
+    for i, s in enumerate(items):
+        y = cy + 18 + i * 23.5
+        d = f"M{cx + cw} {y} H{cx + cw + 110}"
+        b.append(trace(d, col, 2.3 + i * 0.15, i * 0.5))
+        b.append(f'<rect x="{cx + cw}" y="{y - 4}" width="14" height="8" rx="2" fill="{COPPER}"/>')
+        b.append(f'<circle cx="{cx + cw + 110}" cy="{y}" r="4" fill="{col}"/>')
+        b.append(f'<text x="{cx + cw + 122}" y="{y + 5}" font-size="15" fill="{TEXT}">{escape(s)}</text>')
+        b.append(f'<text x="{cx + cw - 10}" y="{y + 4}" font-size="10" fill="{MUTED}" text-anchor="end">{pin + len(items) - 1 - 2 * i}</text>')
+    pin += len(items)
+    # top
+    _, col, items = groups["top"]
+    for i, s in enumerate(items):
+        x = cx + 35 + i * 50
+        b.append(trace(f"M{x} {cy} V{cy - 50}", col, 2.1 + i * 0.2, i * 0.35))
+        b.append(f'<rect x="{x - 4}" y="{cy - 14}" width="8" height="14" rx="2" fill="{COPPER}"/>')
+        b.append(f'<circle cx="{x}" cy="{cy - 50}" r="4" fill="{col}"/>')
+        b.append(f'<text x="{x + 5}" y="{cy - 62}" font-size="15" fill="{TEXT}" transform="rotate(-90 {x + 5} {cy - 62})">{escape(s)}</text>')
+        b.append(f'<text x="{x}" y="{cy + 18}" font-size="10" fill="{MUTED}" text-anchor="middle">{pin + len(items) - 1 - i}</text>')
+    # chip
+    b.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="{CHIP}" stroke="url(#sig)" stroke-width="2.5" filter="url(#glow)"/>')
+    b.append(f'<circle cx="{cx + 34}" cy="{cy + 40}" r="5" fill="{CHIP_EDGE}"/>')
+    b.append(f'<text x="{cx + cw / 2}" y="{cy + 100}" font-size="44" font-weight="700" fill="{TEXT}" text-anchor="middle" letter-spacing="3" filter="url(#glow)">YS-32</text>')
+    b.append(f'<text x="{cx + cw / 2}" y="{cy + 128}" font-size="15" fill="url(#sig)" text-anchor="middle" letter-spacing="3">SKILL CORE</text>')
+    b.append(f'<text x="{cx + cw / 2}" y="{cy + 152}" font-size="11" fill="{MUTED}" text-anchor="middle">28 I/O · 2024–2028</text>')
+    # legend
+    lx = 28
+    for key in ("left", "top", "right", "bottom"):
+        lbl, col, _ = groups[key]
+        b.append(f'<rect x="{lx}" y="24" width="12" height="12" rx="2" fill="{col}"/>')
+        b.append(f'<text x="{lx + 20}" y="35" font-size="13" fill="{MUTED}" letter-spacing="1">{escape(lbl)}</text>')
+        lx += len(lbl) * 7.8 + 52
+    b.append(f'<text x="{W - 28}" y="35" font-size="12" fill="{MUTED}" text-anchor="end">FIG. 1 — PINOUT (TOP VIEW)</text>')
+    write("pinout.svg", svg(W, H, "\n".join(b)))
 
 
-# ------------------------------------------------------------------ recognition grid
-def recognition():
-    tiles = [
-        ("1st", "STEM Innovators", "First place"),
-        ("3rd", "IEEE PES SBC 2025", "Project presentation"),
-        ("Top 4", "SRM SindhanAI Hackathon", "Finalist"),
-        ("Final", "Embrix Vegathon", "Finalist"),
-        ("600+", "DSA practice", "Problems solved"),
-        ("Award", "KPRIET Excellence", "Extracurricular · 2024–25"),
+# ---------------------------------------------------------------- achievements test bench
+def testbench():
+    rows = [
+        ("STEM Innovators", "1st Place"),
+        ("IEEE PES SBC Project Presentation 2025", "3rd Place"),
+        ("SRM SindhanAI Hackathon", "Finalist · Top 4"),
+        ("Embrix Vegathon", "Finalist"),
+        ("DSA practice", "600+ solved"),
+        ("KPRIET Extracurricular Excellence", "2024–25"),
     ]
     W = 1200
-    tw, th, gap = 384, 104, 24
+    lh = 34
+    H = 110 + (len(rows) + 2) * lh
     b = []
-    for i, (rank, name, sub) in enumerate(tiles):
-        x = (i % 3) * (tw + gap)
-        y = (i // 3) * (th + gap) + 4
-        b.append(f'<rect x="{x + 1}" y="{y}" width="{tw - 2}" height="{th}" rx="14" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.2"/>')
-        b.append(t(x + 28, y + 64, rank, 30, AMBER, weight=700))
-        b.append(f'<line x1="{x + 124}" y1="{y + 26}" x2="{x + 124}" y2="{y + th - 26}" stroke="{BORDER}"/>')
-        b.append(t(x + 144, y + 48, name, 17, TEXT, weight=600))
-        b.append(t(x + 144, y + 72, sub, 13, MUTED, "m"))
-    H = 2 * th + gap + 8
-    write("recognition.svg", svg(W, H, "\n".join(b), bg=False))
+    b.append(f'<rect x="0" y="0" width="{W}" height="44" rx="16" fill="#111a2b"/><rect x="0" y="28" width="{W}" height="16" fill="#111a2b"/>')
+    for k, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
+        b.append(f'<circle cx="{28 + k * 22}" cy="22" r="7" fill="{c}"/>')
+    b.append(f'<text x="{W / 2}" y="27" font-size="13" fill="{MUTED}" text-anchor="middle">test_bench.log — achievements</text>')
+    y = 86
+    n = 0
+
+    def line(content, y, n):
+        return f'<g class="ln" style="animation-delay:{0.3 + n * 0.45:.2f}s"><text x="40" y="{y}" font-size="18" xml:space="preserve">{content}</text></g>'
+
+    b.append(line(f'<tspan fill="{GREEN}">$</tspan><tspan fill="{TEXT}"> ./run_tests --suite=achievements</tspan>', y, n))
+    y += lh + 6
+    n += 1
+    for name, result in rows:
+        dots = "." * (46 - len(name))
+        b.append(line(f'<tspan fill="{GREEN}" font-weight="700">[PASS]</tspan><tspan fill="{TEXT}"> {escape(name)} </tspan>'
+                      f'<tspan fill="#3a4766">{dots}</tspan><tspan fill="{COPPER}" font-weight="700"> {escape(result)}</tspan>', y, n))
+        y += lh
+        n += 1
+    y += 10
+    b.append(line(f'<tspan fill="{GREEN}" font-weight="700">{len(rows)} passed</tspan><tspan fill="{MUTED}">, 0 failed · certifications: 7 · leadership roles: 2</tspan>', y, n))
+    b.append(f'<rect x="40" y="{y + 16}" width="10" height="20" fill="{GREEN}" class="blink"/>')
+    style = ".ln { animation: fadein 0.5s ease-out backwards; }"
+    write("achievements.svg", svg(W, H, "\n".join(b), style))
 
 
 header()
-section("sec-work.svg", "01", "Selected work")
-section("sec-stack.svg", "02", "Toolkit")
-section("sec-recognition.svg", "03", "Recognition")
-section("sec-activity.svg", "04", "Activity")
+scope("div-projects.svg", "// PROJECTS", CYAN, MAG)
+scope("div-stack.svg", "// TECH STACK", GREEN, CYAN)
+scope("div-achievements.svg", "// ACHIEVEMENTS", COPPER, MAG)
+scope("div-stats.svg", "// ACTIVITY", MAG, CYAN)
 
-card("card-circuitsight.svg", "RESEARCH · LLM EVALUATION", "CircuitSight",
-     "Can AI models read a circuit diagram? A benchmark of solver-verified schematic tasks, free-tier model results, and a web app to explore them.",
-     ["Python", "LLM Eval", "Web App"], "636", "verified tasks")
-card("card-kone.svg", "EDGE AI · PREDICTIVE MAINTENANCE", "KONE AeroShaft AI",
-     "ESP32-S3 with six sensors and an on-device neural net that catches 8 elevator motor fault classes early, with no cloud needed.",
-     ["C++", "ESP32-S3", "TinyML", "FFT"], "98.5%", "val. accuracy")
-card("card-pactly.svg", "WEB · NEXCONN BUILD CHALLENGE", "Pactly",
-     "Every deal, sealed in chat. Campus peer-to-peer app for tasks, buy/sell/rent and ride sharing, with Live Deal Cards and Scam Guard.",
-     ["TypeScript", "Chat SDK", "Real-time"], "3-in-1", "campus platform")
-card("card-calorie.svg", "COMPUTER VISION · FITNESS", "Real-Time Calorie Estimator",
+card("card-circuitsight.svg", "U2 · RESEARCH", "CircuitSight", "Can AI models read a circuit diagram?",
+     "A benchmark of solver-verified schematic tasks, free-tier model results, and a web app to explore where models get circuits right and wrong.",
+     ["Python", "LLM Eval", "Benchmark", "Web App"], "636 TASKS", CYAN)
+card("card-kone.svg", "U3 · EDGE AI", "KONE AeroShaft AI", "Predictive maintenance for elevators",
+     "ESP32-S3 with six sensors and an on-device neural net for 8 traction-motor fault classes. Cross-checked signals cut false alarms, no cloud needed.",
+     ["C++", "ESP32-S3", "TinyML", "FFT"], "98.5% ACC", MAG)
+card("card-pactly.svg", "U4 · WEB", "Pactly", "Every deal, sealed in chat",
+     "Campus peer-to-peer app for tasks, buy/sell/rent and ride sharing. Live Deal Cards, Scam Guard before you pay, and Ride Rooms.",
+     ["TypeScript", "Chat SDK", "Real-time"], "NEXCONN '26", GREEN)
+card("card-calorie.svg", "U5 · VISION", "Real-Time Calorie Estimator", "Computer-vision fitness tracker",
      "Detects and classifies exercises live with pose estimation, estimates calories burned, and gives on-screen feedback.",
-     ["Python", "MediaPipe", "ML"], "Live", "pose tracking")
-card("card-gesturex.svg", "WEARABLE · ASSISTIVE TECH", "GestureX Smart Glove",
-     "Reads finger patterns with flex sensors and an MPU6050, controls home relays over Bluetooth, and flags help gestures and falls.",
-     ["C++", "ESP32", "Bluetooth", "IMU"], "5", "on-glove sensors")
-card("card-triageiq.svg", "NLP · DECISION ENGINE", "TriageIQ",
-     "Sorts Google Ads search terms into Promote, Block or Ignore with confidence scores and explanations, flagging uncertain cases for review.",
-     ["Python", "ML", "NLP"], "3-way", "explainable triage")
+     ["Python", "MediaPipe", "Computer Vision"], "LIVE CV", ORANGE)
+card("card-gesturex.svg", "U6 · WEARABLE", "GestureX Smart Glove", "Assistive communication & home automation",
+     "Reads finger patterns with flex sensors and an MPU6050, sends them over Bluetooth, switches home relays, and flags help gestures and falls.",
+     ["C++", "ESP32", "Bluetooth", "IMU"], "4 FLEX + IMU", BLUE)
+card("card-triageiq.svg", "U7 · NLP", "TriageIQ", "AI search-term decision engine",
+     "Sorts Google Ads search terms into Promote / Block / Ignore with confidence scores and explanations, flagging uncertain cases for review.",
+     ["Python", "ML", "NLP"], "3-WAY TRIAGE", YELLOW)
 
-skills()
-recognition()
+pinout()
+testbench()
 print("ok", sorted(os.listdir(OUT)))

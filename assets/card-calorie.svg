@@ -1,25 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">
 <style>
-.s { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Inter, Arial, sans-serif; }
-.m { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
-.pulse { fill: none; stroke-dasharray: 10 220; stroke-linecap: round; animation: flow 5s linear infinite; }
-@keyframes flow { from { stroke-dashoffset: 230; } to { stroke-dashoffset: 0; } }
+text { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace; }
+@keyframes flow { to { stroke-dashoffset: -136; } }
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+@keyframes fadein { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.pulse { fill: none; stroke-dasharray: 8 60; stroke-linecap: round; animation: flow linear infinite; }
+.blink { animation: blink 1.2s steps(1) infinite; }
 
 </style>
 <defs>
-  <radialGradient id="halo" cx="0.85" cy="0.1" r="0.7"><stop offset="0" stop-color="#5eead4" stop-opacity="0.10"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
-  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#1f3346" stop-opacity="0"/><stop offset="0.35" stop-color="#1f3346"/></linearGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1a2540"/></pattern>
+  <linearGradient id="sig" x1="0" x2="1"><stop offset="0" stop-color="#00f5ff"/><stop offset="1" stop-color="#e100ff"/></linearGradient>
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-
-<rect x="6" y="6" width="588" height="248" rx="16" fill="#0f1829" stroke="#1e2a3f" stroke-width="1.2"/>
-<path d="M7 60 V28 Q7 7 28 7" fill="none" stroke="#5eead4" stroke-width="2"/>
-<text class="m" x="34" y="52" font-size="12" fill="#5eead4" font-weight="600" text-anchor="start" letter-spacing="1.5" >COMPUTER VISION · FITNESS</text>
-<text class="s" x="566" y="58" font-size="30" fill="#e8eef6" font-weight="700" text-anchor="end" letter-spacing="0" >Live</text>
-<text class="m" x="566" y="80" font-size="11.5" fill="#7d8ba1" font-weight="400" text-anchor="end" letter-spacing="0" >pose tracking</text>
-<text class="s" x="34" y="112" font-size="26" fill="#e8eef6" font-weight="700" text-anchor="start" letter-spacing="-0.3" >Real-Time Calorie Estimator</text>
-<text class="s" x="34" y="146" font-size="15" fill="#b6c2d2" font-weight="400" text-anchor="start" letter-spacing="0" >Detects and classifies exercises live with pose estimation,</text>
-<text class="s" x="34" y="168" font-size="15" fill="#b6c2d2" font-weight="400" text-anchor="start" letter-spacing="0" >estimates calories burned, and gives on-screen feedback.</text>
-<line x1="34" y1="208" x2="566" y2="208" stroke="#1e2a3f"/>
-<text class="m" x="34" y="234" font-size="12.5" fill="#7d8ba1" font-weight="400" text-anchor="start" letter-spacing="0" >Python  ·  MediaPipe  ·  ML</text>
-<text class="m" x="566" y="234" font-size="12.5" fill="#5eead4" font-weight="400" text-anchor="end" letter-spacing="0" >View repo →</text>
+<rect width="600" height="270" rx="16" fill="#0a0e17"/>
+<rect width="600" height="270" rx="16" fill="url(#dots)"/>
+<rect x="24" y="48" width="16" height="8" rx="2" fill="#d4a24c"/>
+<rect x="560" y="48" width="16" height="8" rx="2" fill="#d4a24c"/>
+<path d="M24 52 H6" stroke="#5c4720" stroke-width="2"/>
+<path d="M576 52 H594" stroke="#5c4720" stroke-width="2"/>
+<rect x="24" y="81" width="16" height="8" rx="2" fill="#d4a24c"/>
+<rect x="560" y="81" width="16" height="8" rx="2" fill="#d4a24c"/>
+<path d="M24 85 H6" stroke="#5c4720" stroke-width="2"/>
+<path d="M576 85 H594" stroke="#5c4720" stroke-width="2"/>
+<rect x="24" y="114" width="16" height="8" rx="2" fill="#d4a24c"/>
+<rect x="560" y="114" width="16" height="8" rx="2" fill="#d4a24c"/>
+<path d="M24 118 H6" stroke="#5c4720" stroke-width="2"/>
+<path d="M576 118 H594" stroke="#5c4720" stroke-width="2"/>
+<rect x="24" y="147" width="16" height="8" rx="2" fill="#d4a24c"/>
+<rect x="560" y="147" width="16" height="8" rx="2" fill="#d4a24c"/>
+<path d="M24 151 H6" stroke="#5c4720" stroke-width="2"/>
+<path d="M576 151 H594" stroke="#5c4720" stroke-width="2"/>
+<rect x="24" y="180" width="16" height="8" rx="2" fill="#d4a24c"/>
+<rect x="560" y="180" width="16" height="8" rx="2" fill="#d4a24c"/>
+<path d="M24 184 H6" stroke="#5c4720" stroke-width="2"/>
+<path d="M576 184 H594" stroke="#5c4720" stroke-width="2"/>
+<rect x="24" y="213" width="16" height="8" rx="2" fill="#d4a24c"/>
+<rect x="560" y="213" width="16" height="8" rx="2" fill="#d4a24c"/>
+<path d="M24 217 H6" stroke="#5c4720" stroke-width="2"/>
+<path d="M576 217 H594" stroke="#5c4720" stroke-width="2"/>
+<path d="M24 52 H6" class="pulse" stroke="#ffa116" stroke-width="2" style="animation-duration:2.4s"/>
+<path d="M594 227 H576" class="pulse" stroke="#ffa116" stroke-width="2" style="animation-duration:3.1s"/>
+<rect x="40" y="30" width="520" height="210" rx="10" fill="#101827" stroke="#ffa116" stroke-opacity="0.7" stroke-width="1.5"/>
+<circle cx="64" cy="54" r="5" fill="#ffa116" filter="url(#glow)" class="blink" style="animation-duration:1.6s"/>
+<text x="78" y="58" font-size="12" fill="#8b98a9" letter-spacing="1">U5 · VISION</text>
+<rect x="463.4" y="42" width="76.6" height="24" rx="12" fill="#0a0e17" stroke="#ffa116"/>
+<text x="501.7" y="58.5" font-size="13" font-weight="700" fill="#ffa116" text-anchor="middle">LIVE CV</text>
+<text x="64" y="100" font-size="24" font-weight="700" fill="#e6edf3">Real-Time Calorie Estimator</text>
+<text x="64" y="124" font-size="14" fill="#ffa116">Computer-vision fitness tracker</text>
+<text x="64" y="150" font-size="13.5" fill="#8b98a9">Detects and classifies exercises live with pose</text>
+<text x="64" y="169" font-size="13.5" fill="#8b98a9">estimation, estimates calories burned, and gives on-</text>
+<text x="64" y="188" font-size="13.5" fill="#8b98a9">screen feedback.</text>
+<rect x="64" y="206" width="61.8" height="22" rx="5" fill="#0a0e17" stroke="#2c3a57"/>
+<text x="94.9" y="221.5" font-size="12" fill="#e6edf3" text-anchor="middle">Python</text>
+<rect x="133.8" y="206" width="83.7" height="22" rx="5" fill="#0a0e17" stroke="#2c3a57"/>
+<text x="175.65" y="221.5" font-size="12" fill="#e6edf3" text-anchor="middle">MediaPipe</text>
+<rect x="225.5" y="206" width="127.5" height="22" rx="5" fill="#0a0e17" stroke="#2c3a57"/>
+<text x="289.25" y="221.5" font-size="12" fill="#e6edf3" text-anchor="middle">Computer Vision</text>
 </svg>
