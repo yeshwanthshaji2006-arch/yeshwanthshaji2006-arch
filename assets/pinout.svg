@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace">
+<style>
+text { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace; }
+@keyframes flow { to { stroke-dashoffset: -136; } }
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+@keyframes fadein { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.pulse { fill: none; stroke-dasharray: 8 60; stroke-linecap: round; animation: flow linear infinite; }
+.blink { animation: blink 1.2s steps(1) infinite; }
+
+</style>
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1a2540"/></pattern>
+  <linearGradient id="sig" x1="0" x2="1"><stop offset="0" stop-color="#00f5ff"/><stop offset="1" stop-color="#e100ff"/></linearGradient>
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="620" rx="16" fill="#0a0e17"/>
+<rect width="1200" height="620" rx="16" fill="url(#dots)"/>
+<path d="M440 228.0 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 228.0 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.2s;animation-delay:-0.0s"/>
+<rect x="426" y="224.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="228.0" r="4" fill="#00f5ff"/>
+<text x="318" y="233.0" font-size="15" fill="#e6edf3" text-anchor="end">C</text>
+<text x="450" y="232.0" font-size="10" fill="#8b98a9">1</text>
+<path d="M440 251.5 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 251.5 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.35s;animation-delay:-0.4s"/>
+<rect x="426" y="247.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="251.5" r="4" fill="#00f5ff"/>
+<text x="318" y="256.5" font-size="15" fill="#e6edf3" text-anchor="end">C++</text>
+<text x="450" y="255.5" font-size="10" fill="#8b98a9">2</text>
+<path d="M440 275.0 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 275.0 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.5s;animation-delay:-0.8s"/>
+<rect x="426" y="271.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="275.0" r="4" fill="#00f5ff"/>
+<text x="318" y="280.0" font-size="15" fill="#e6edf3" text-anchor="end">Java</text>
+<text x="450" y="279.0" font-size="10" fill="#8b98a9">3</text>
+<path d="M440 298.5 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 298.5 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.6500000000000004s;animation-delay:-1.2000000000000002s"/>
+<rect x="426" y="294.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="298.5" r="4" fill="#00f5ff"/>
+<text x="318" y="303.5" font-size="15" fill="#e6edf3" text-anchor="end">Python</text>
+<text x="450" y="302.5" font-size="10" fill="#8b98a9">4</text>
+<path d="M440 322.0 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 322.0 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.8000000000000003s;animation-delay:-1.6s"/>
+<rect x="426" y="318.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="322.0" r="4" fill="#00f5ff"/>
+<text x="318" y="327.0" font-size="15" fill="#e6edf3" text-anchor="end">JavaScript</text>
+<text x="450" y="326.0" font-size="10" fill="#8b98a9">5</text>
+<path d="M440 345.5 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 345.5 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.95s;animation-delay:-2.0s"/>
+<rect x="426" y="341.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="345.5" r="4" fill="#00f5ff"/>
+<text x="318" y="350.5" font-size="15" fill="#e6edf3" text-anchor="end">TypeScript</text>
+<text x="450" y="349.5" font-size="10" fill="#8b98a9">6</text>
+<path d="M440 369.0 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 369.0 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:3.1s;animation-delay:-2.4000000000000004s"/>
+<rect x="426" y="365.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="369.0" r="4" fill="#00f5ff"/>
+<text x="318" y="374.0" font-size="15" fill="#e6edf3" text-anchor="end">Dart</text>
+<text x="450" y="373.0" font-size="10" fill="#8b98a9">7</text>
+<path d="M440 392.5 H330" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M440 392.5 H330" class="pulse" stroke="#00f5ff" stroke-width="3" filter="url(#glow)" style="animation-duration:3.25s;animation-delay:-2.8000000000000003s"/>
+<rect x="426" y="388.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="330" cy="392.5" r="4" fill="#00f5ff"/>
+<text x="318" y="397.5" font-size="15" fill="#e6edf3" text-anchor="end">Kotlin</text>
+<text x="450" y="396.5" font-size="10" fill="#8b98a9">8</text>
+<path d="M475 410 V460" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M475 410 V460" class="pulse" stroke="#d4a24c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.0s;animation-delay:-0.0s"/>
+<rect x="471" y="410" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="475" cy="460" r="4" fill="#d4a24c"/>
+<text x="480" y="472" font-size="15" fill="#e6edf3" text-anchor="end" transform="rotate(-90 480 472)">ESP32-S3</text>
+<text x="475" y="400" font-size="10" fill="#8b98a9" text-anchor="middle">9</text>
+<path d="M525 410 V460" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M525 410 V460" class="pulse" stroke="#d4a24c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.2s;animation-delay:-0.3s"/>
+<rect x="521" y="410" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="525" cy="460" r="4" fill="#d4a24c"/>
+<text x="530" y="472" font-size="15" fill="#e6edf3" text-anchor="end" transform="rotate(-90 530 472)">Arduino</text>
+<text x="525" y="400" font-size="10" fill="#8b98a9" text-anchor="middle">10</text>
+<path d="M575 410 V460" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M575 410 V460" class="pulse" stroke="#d4a24c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.4s;animation-delay:-0.6s"/>
+<rect x="571" y="410" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="575" cy="460" r="4" fill="#d4a24c"/>
+<text x="580" y="472" font-size="15" fill="#e6edf3" text-anchor="end" transform="rotate(-90 580 472)">AWS</text>
+<text x="575" y="400" font-size="10" fill="#8b98a9" text-anchor="middle">11</text>
+<path d="M625 410 V460" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M625 410 V460" class="pulse" stroke="#d4a24c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.6s;animation-delay:-0.8999999999999999s"/>
+<rect x="621" y="410" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="625" cy="460" r="4" fill="#d4a24c"/>
+<text x="630" y="472" font-size="15" fill="#e6edf3" text-anchor="end" transform="rotate(-90 630 472)">Git</text>
+<text x="625" y="400" font-size="10" fill="#8b98a9" text-anchor="middle">12</text>
+<path d="M675 410 V460" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M675 410 V460" class="pulse" stroke="#d4a24c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.8s;animation-delay:-1.2s"/>
+<rect x="671" y="410" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="675" cy="460" r="4" fill="#d4a24c"/>
+<text x="680" y="472" font-size="15" fill="#e6edf3" text-anchor="end" transform="rotate(-90 680 472)">Figma</text>
+<text x="675" y="400" font-size="10" fill="#8b98a9" text-anchor="middle">13</text>
+<path d="M725 410 V460" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M725 410 V460" class="pulse" stroke="#d4a24c" stroke-width="3" filter="url(#glow)" style="animation-duration:3.0s;animation-delay:-1.5s"/>
+<rect x="721" y="410" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="725" cy="460" r="4" fill="#d4a24c"/>
+<text x="730" y="472" font-size="15" fill="#e6edf3" text-anchor="end" transform="rotate(-90 730 472)">Android Studio</text>
+<text x="725" y="400" font-size="10" fill="#8b98a9" text-anchor="middle">14</text>
+<path d="M760 228.0 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 228.0 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.3s;animation-delay:-0.0s"/>
+<rect x="760" y="224.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="228.0" r="4" fill="#e100ff"/>
+<text x="882" y="233.0" font-size="15" fill="#e6edf3">Keras</text>
+<text x="750" y="232.0" font-size="10" fill="#8b98a9" text-anchor="end">22</text>
+<path d="M760 251.5 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 251.5 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.4499999999999997s;animation-delay:-0.5s"/>
+<rect x="760" y="247.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="251.5" r="4" fill="#e100ff"/>
+<text x="882" y="256.5" font-size="15" fill="#e6edf3">YOLOv8</text>
+<text x="750" y="255.5" font-size="10" fill="#8b98a9" text-anchor="end">20</text>
+<path d="M760 275.0 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 275.0 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.5999999999999996s;animation-delay:-1.0s"/>
+<rect x="760" y="271.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="275.0" r="4" fill="#e100ff"/>
+<text x="882" y="280.0" font-size="15" fill="#e6edf3">MediaPipe</text>
+<text x="750" y="279.0" font-size="10" fill="#8b98a9" text-anchor="end">18</text>
+<path d="M760 298.5 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 298.5 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.75s;animation-delay:-1.5s"/>
+<rect x="760" y="294.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="298.5" r="4" fill="#e100ff"/>
+<text x="882" y="303.5" font-size="15" fill="#e6edf3">TinyML</text>
+<text x="750" y="302.5" font-size="10" fill="#8b98a9" text-anchor="end">16</text>
+<path d="M760 322.0 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 322.0 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:2.9s;animation-delay:-2.0s"/>
+<rect x="760" y="318.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="322.0" r="4" fill="#e100ff"/>
+<text x="882" y="327.0" font-size="15" fill="#e6edf3">Edge Impulse</text>
+<text x="750" y="326.0" font-size="10" fill="#8b98a9" text-anchor="end">14</text>
+<path d="M760 345.5 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 345.5 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:3.05s;animation-delay:-2.5s"/>
+<rect x="760" y="341.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="345.5" r="4" fill="#e100ff"/>
+<text x="882" y="350.5" font-size="15" fill="#e6edf3">Computer Vision</text>
+<text x="750" y="349.5" font-size="10" fill="#8b98a9" text-anchor="end">12</text>
+<path d="M760 369.0 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 369.0 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:3.1999999999999997s;animation-delay:-3.0s"/>
+<rect x="760" y="365.0" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="369.0" r="4" fill="#e100ff"/>
+<text x="882" y="374.0" font-size="15" fill="#e6edf3">Jupyter</text>
+<text x="750" y="373.0" font-size="10" fill="#8b98a9" text-anchor="end">10</text>
+<path d="M760 392.5 H870" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M760 392.5 H870" class="pulse" stroke="#e100ff" stroke-width="3" filter="url(#glow)" style="animation-duration:3.3499999999999996s;animation-delay:-3.5s"/>
+<rect x="760" y="388.5" width="14" height="8" rx="2" fill="#d4a24c"/>
+<circle cx="870" cy="392.5" r="4" fill="#e100ff"/>
+<text x="882" y="397.5" font-size="15" fill="#e6edf3">Colab</text>
+<text x="750" y="396.5" font-size="10" fill="#8b98a9" text-anchor="end">8</text>
+<path d="M475 210 V160" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M475 210 V160" class="pulse" stroke="#00ff9c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.1s;animation-delay:-0.0s"/>
+<rect x="471" y="196" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="475" cy="160" r="4" fill="#00ff9c"/>
+<text x="480" y="148" font-size="15" fill="#e6edf3" transform="rotate(-90 480 148)">React</text>
+<text x="475" y="228" font-size="10" fill="#8b98a9" text-anchor="middle">28</text>
+<path d="M525 210 V160" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M525 210 V160" class="pulse" stroke="#00ff9c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.3000000000000003s;animation-delay:-0.35s"/>
+<rect x="521" y="196" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="525" cy="160" r="4" fill="#00ff9c"/>
+<text x="530" y="148" font-size="15" fill="#e6edf3" transform="rotate(-90 530 148)">Angular</text>
+<text x="525" y="228" font-size="10" fill="#8b98a9" text-anchor="middle">27</text>
+<path d="M575 210 V160" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M575 210 V160" class="pulse" stroke="#00ff9c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.5s;animation-delay:-0.7s"/>
+<rect x="571" y="196" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="575" cy="160" r="4" fill="#00ff9c"/>
+<text x="580" y="148" font-size="15" fill="#e6edf3" transform="rotate(-90 580 148)">FastAPI</text>
+<text x="575" y="228" font-size="10" fill="#8b98a9" text-anchor="middle">26</text>
+<path d="M625 210 V160" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M625 210 V160" class="pulse" stroke="#00ff9c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.7s;animation-delay:-1.0499999999999998s"/>
+<rect x="621" y="196" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="625" cy="160" r="4" fill="#00ff9c"/>
+<text x="630" y="148" font-size="15" fill="#e6edf3" transform="rotate(-90 630 148)">MySQL</text>
+<text x="625" y="228" font-size="10" fill="#8b98a9" text-anchor="middle">25</text>
+<path d="M675 210 V160" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M675 210 V160" class="pulse" stroke="#00ff9c" stroke-width="3" filter="url(#glow)" style="animation-duration:2.9000000000000004s;animation-delay:-1.4s"/>
+<rect x="671" y="196" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="675" cy="160" r="4" fill="#00ff9c"/>
+<text x="680" y="148" font-size="15" fill="#e6edf3" transform="rotate(-90 680 148)">Firebase</text>
+<text x="675" y="228" font-size="10" fill="#8b98a9" text-anchor="middle">24</text>
+<path d="M725 210 V160" fill="none" stroke="#4a3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M725 210 V160" class="pulse" stroke="#00ff9c" stroke-width="3" filter="url(#glow)" style="animation-duration:3.1s;animation-delay:-1.75s"/>
+<rect x="721" y="196" width="8" height="14" rx="2" fill="#d4a24c"/>
+<circle cx="725" cy="160" r="4" fill="#00ff9c"/>
+<text x="730" y="148" font-size="15" fill="#e6edf3" transform="rotate(-90 730 148)">Flutter</text>
+<text x="725" y="228" font-size="10" fill="#8b98a9" text-anchor="middle">23</text>
+<rect x="440" y="210" width="320" height="200" rx="12" fill="#101827" stroke="#2c3a57" stroke-width="2"/>
+<circle cx="474" cy="250" r="5" fill="#2c3a57"/>
+<text x="600.0" y="310" font-size="44" font-weight="700" fill="#e6edf3" text-anchor="middle" letter-spacing="3" filter="url(#glow)">YS-32</text>
+<text x="600.0" y="338" font-size="15" fill="url(#sig)" text-anchor="middle" letter-spacing="3">SKILL CORE</text>
+<text x="600.0" y="362" font-size="11" fill="#8b98a9" text-anchor="middle">28 I/O · 2024–2028</text>
+<rect x="28" y="24" width="12" height="12" rx="2" fill="#00f5ff"/>
+<text x="48" y="35" font-size="13" fill="#8b98a9" letter-spacing="1">LANGUAGES</text>
+<rect x="150.2" y="24" width="12" height="12" rx="2" fill="#00ff9c"/>
+<text x="170.2" y="35" font-size="13" fill="#8b98a9" letter-spacing="1">WEB &amp; APP</text>
+<rect x="272.4" y="24" width="12" height="12" rx="2" fill="#e100ff"/>
+<text x="292.4" y="35" font-size="13" fill="#8b98a9" letter-spacing="1">AI / ML</text>
+<rect x="379.0" y="24" width="12" height="12" rx="2" fill="#d4a24c"/>
+<text x="399.0" y="35" font-size="13" fill="#8b98a9" letter-spacing="1">HARDWARE &amp; TOOLS</text>
+<text x="1172" y="35" font-size="12" fill="#8b98a9" text-anchor="end">FIG. 1 — PINOUT (TOP VIEW)</text>
+</svg>
