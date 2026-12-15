@@ -1,123 +1,102 @@
-# Yeshwanth S
+<div align="center">
 
-**ECE Undergraduate | AI/ML · Edge AI · Embedded Systems · Software Engineering**
+<img src="./assets/header.svg" width="100%" alt="Yeshwanth S: AI/ML, Edge AI, Embedded, Web"/>
 
-ECE undergraduate at **KPR Institute of Engineering and Technology** (2024–2028), interested in building practical systems across hardware, software and artificial intelligence.
+<a href="https://www.linkedin.com/in/yeshwanth-shaji-b68a51326"><img src="https://img.shields.io/badge/LinkedIn-00F5FF?style=for-the-badge&logo=linkedin&logoColor=0a0e17&labelColor=00F5FF"/></a>
+<a href="https://leetcode.com/u/Yeshwanth1422/"><img src="https://img.shields.io/badge/LeetCode-E100FF?style=for-the-badge&logo=leetcode&logoColor=white"/></a>
+<a href="mailto:yeshwanthshaji2006@gmail.com"><img src="https://img.shields.io/badge/Email-7F00FF?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+<img src="https://komarev.com/ghpvc/?username=yeshwanthshaji2006-arch&style=for-the-badge&color=00F5FF&label=PROFILE+VIEWS"/>
 
-I work across the development pipeline — from sensor-level data acquisition and model development to embedded deployment and application interfaces. My current focus is building reliable backend systems, practical AI agents and resource-efficient intelligent applications.
+</div>
 
-[LinkedIn](https://www.linkedin.com/in/yeshwanth-shaji-b68a51326) · [LeetCode](https://leetcode.com/u/Yeshwanth1422/) · [Email](mailto\:yeshwanthshaji2006@gmail.com)
+<br/>
 
----
+**I'm an ECE undergrad who works the whole signal chain, from the sensor to the screen.** I train models in Python, squeeze them into C++ on microcontrollers, and wrap them in web apps people can use. Lately I've been measuring how well AI models actually understand electronics.
 
-## Profile
+```yaml
+name:        Yeshwanth S
+role:        ECE Undergrad @ KPR Institute of Engineering and Technology (2024 – 2028)
+cgpa:        8.57
+works_on:    [ AI/ML, Computer Vision, Edge AI & TinyML, Web & Backend, IoT ]
+currently:   Building scalable backend systems and practical AI agents
+open_to:     [ internships, hackathon teams, research collaborations ]
+```
 
-|                         |                                                             |
-| ----------------------- | ----------------------------------------------------------- |
-| **Education**           | B.E. Electronics and Communication Engineering              |
-| **Institution**         | KPR Institute of Engineering and Technology                 |
-| **Duration**            | 2024 – 2028                                                 |
-| **CGPA**                | 8.57                                                        |
-| **Focus Areas**         | AI/ML, Computer Vision, Edge AI, TinyML, IoT, Web & Backend |
-| **Currently Exploring** | Scalable backend systems and practical AI agents            |
-| **Open To**             | Internships, hackathons and research collaborations         |
+<br/>
 
----
+<img src="./assets/div-projects.svg" width="100%" alt="Projects"/>
 
-## Selected Projects
+<p align="center">
+<a href="https://github.com/yeshwanthshaji2006-arch/CircuitSight"><img src="./assets/card-circuitsight.svg" width="49%" alt="CircuitSight"/></a>
+<a href="https://github.com/yeshwanthshaji2006-arch/KONE_AEROSHAFT-AI"><img src="./assets/card-kone.svg" width="49%" alt="KONE AeroShaft AI"/></a>
+<a href="https://github.com/yeshwanthshaji2006-arch/pactly"><img src="./assets/card-pactly.svg" width="49%" alt="Pactly"/></a>
+<a href="https://github.com/yeshwanthshaji2006-arch/AI-Based-Real-Time-Calorie-Estimation-System"><img src="./assets/card-calorie.svg" width="49%" alt="Real-Time Calorie Estimator"/></a>
+<a href="https://github.com/yeshwanthshaji2006-arch/GestureX---Smart-Glove-"><img src="./assets/card-gesturex.svg" width="49%" alt="GestureX Smart Glove"/></a>
+<img src="./assets/card-triageiq.svg" width="49%" alt="TriageIQ"/>
+</p>
 
-A selection of projects spanning AI, embedded systems, computer vision and software engineering.
+<details>
+<summary><b>📂 More builds</b></summary>
+<br/>
 
-| Project                         | Description                             | Repository                                                                                      |
-| ------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **CircuitSight**                | Electronics-focused intelligent project | [View](https://github.com/yeshwanthshaji2006-arch/CircuitSight)                                 |
-| **KONE AeroShaft AI**           | AI-based engineering project            | [View](https://github.com/yeshwanthshaji2006-arch/KONE_AEROSHAFT-AI)                            |
-| **Pactly**                      | Software application project            | [View](https://github.com/yeshwanthshaji2006-arch/pactly)                                       |
-| **Real-Time Calorie Estimator** | AI-based calorie estimation system      | [View](https://github.com/yeshwanthshaji2006-arch/AI-Based-Real-Time-Calorie-Estimation-System) |
-| **GestureX**                    | Smart glove and gesture-based system    | [View](https://github.com/yeshwanthshaji2006-arch/GestureX---Smart-Glove-)                      |
-| **TriageIQ**                    | AI-based project                        | Repository details available on request                                                         |
+| Project | What it does | Stack |
+|---|---|---|
+| [Cloud Cost Assistant](https://github.com/yeshwanthshaji2006-arch/CLOUD-COST-ASSISTANT) | Spots cloud resources left running and alerts you before the bill grows | `HTML` `AWS` |
+| [Workers Safety Monitoring](https://github.com/yeshwanthshaji2006-arch/WORKERS-SAFETY-MONITORING-SYSTEM) | Web app for monitoring worker safety | `Node.js` `Firebase` |
+| [Smart College Navigation](https://github.com/yeshwanthshaji2006-arch/smart_college_navigation) | Campus navigation app | `Flutter` `Dart` |
+| [Amazon ML Challenge](https://github.com/yeshwanthshaji2006-arch/AMAZON-ML-CHALLENGE) | Competition entry | `Python` `ML` |
 
-### Additional Projects
+</details>
 
-| Project                                                                                                  | Description                                                                | Technologies      |
-| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------- |
-| [Cloud Cost Assistant](https://github.com/yeshwanthshaji2006-arch/CLOUD-COST-ASSISTANT)                  | Identifies idle cloud resources and helps monitor unnecessary cloud costs. | HTML, AWS         |
-| [Workers Safety Monitoring](https://github.com/yeshwanthshaji2006-arch/WORKERS-SAFETY-MONITORING-SYSTEM) | Web-based worker safety monitoring system.                                 | Node.js, Firebase |
-| [Smart College Navigation](https://github.com/yeshwanthshaji2006-arch/smart_college_navigation)          | Campus navigation application.                                             | Flutter, Dart     |
-| [Amazon ML Challenge](https://github.com/yeshwanthshaji2006-arch/AMAZON-ML-CHALLENGE)                    | Machine learning competition project.                                      | Python, ML        |
+<br/>
 
----
+<img src="./assets/div-stack.svg" width="100%" alt="Tech stack"/>
 
-## Technical Skills
+<img src="./assets/pinout.svg" width="100%" alt="Skills drawn as a microcontroller pinout. Languages: C, C++, Java, Python, JavaScript, TypeScript, Dart, Kotlin. Web and app: React, Angular, FastAPI, MySQL, Firebase, Flutter. AI/ML: Keras, YOLOv8, MediaPipe, TinyML, Edge Impulse, Computer Vision, Jupyter, Colab. Hardware and tools: ESP32-S3, Arduino, AWS, Git, Figma, Android Studio."/>
 
-**Programming Languages**
+<br/>
 
-`C` `C++` `Java` `Python` `JavaScript` `TypeScript` `Dart` `Kotlin`
+<img src="./assets/div-achievements.svg" width="100%" alt="Achievements"/>
 
-**AI & Machine Learning**
+<img src="./assets/achievements.svg" width="100%" alt="STEM Innovators 1st place; IEEE PES SBC Project Presentation 2025 3rd place; SRM SindhanAI Hackathon finalist (top 4); Embrix Vegathon finalist; 600+ DSA problems solved; KPRIET Extracurricular Excellence 2024–25."/>
 
-`Keras` `YOLOv8` `MediaPipe` `TinyML` `Edge Impulse` `Computer Vision` `Jupyter` `Google Colab`
+<details>
+<summary><b>📜 Certifications</b></summary>
+<br/>
 
-**Web & Application Development**
+- ☁️ AWS Cloud Quest: Cloud Practitioner
+- ☁️ AWS Cloud Practitioner Essentials
+- ⏱️ QNX: Realtime Programming for the QNX Operating System
+- 🔗 NPTEL: Blockchain and its Applications
+- 🏭 NPTEL: Introduction to Industry 4.0 and Industrial IoT
+- 🔬 NPTEL: Microsensors and Nanosensors
+- 🤖 Samsung Innovation Campus: Artificial Intelligence
 
-`React` `Angular` `FastAPI` `MySQL` `Firebase` `Flutter`
+</details>
 
-**Embedded Systems & Hardware**
+<details>
+<summary><b>🎤 Leadership</b></summary>
+<br/>
 
-`ESP32-S3` `Arduino` `Microcontrollers` `IoT`
+- **Event Coordinator**, IGNITRON Development Team
+- **Digital Manager**, SPARTRANZ Association
 
-**Tools & Platforms**
+</details>
 
-`AWS` `Git` `Figma` `Android Studio`
+<br/>
 
----
+<img src="./assets/div-stats.svg" width="100%" alt="Activity"/>
 
-## Achievements
+<div align="center">
 
-- **1st Place** — STEM Innovators.
-- **3rd Place** — IEEE PES SBC Project Presentation 2025.
-- **Finalist (Top 4)** — SRM SindhanAI Hackathon.
-- **Finalist** — Embrix Vegathon.
-- **600+ DSA Problems Solved** — LeetCode and other platforms.
-- **Extracurricular Excellence Award** — KPRIET, 2024–25.
+<img src="./profile-summary-card-output/ys/0-profile-details.svg" width="100%"/>
+<img src="./profile-summary-card-output/ys/1-repos-per-language.svg" width="49%"/>
+<img src="./profile-summary-card-output/ys/2-most-commit-language.svg" width="49%"/>
 
----
+<img src="https://streak-stats.demolab.com?user=yeshwanthshaji2006-arch&hide_border=true&background=0d1117&ring=00F5FF&fire=E100FF&currStreakNum=FFFFFF&currStreakLabel=00F5FF&sideNums=FFFFFF&sideLabels=E100FF&dates=8B98A9&stroke=30363D" width="49%"/>
+<img src="https://leetcard.jacoblin.cool/Yeshwanth1422?theme=dark&font=JetBrains%20Mono&ext=heatmap&border=0" width="49%"/>
 
-## Certifications
+<br/><br/>
 
-- AWS Cloud Quest: Cloud Practitioner
-- AWS Cloud Practitioner Essentials
-- QNX: Realtime Programming for the QNX Operating System
-- NPTEL: Blockchain and its Applications
-- NPTEL: Introduction to Industry 4.0 and Industrial IoT
-- NPTEL: Microsensors and Nanosensors
-- Samsung Innovation Campus: Artificial Intelligence
 
----
-
-## Leadership & Responsibilities
-
-- **Event Coordinator** — IGNITRON Development Team
-- **Digital Manager** — SPARTRANZ Association
-
----
-
-## GitHub Activity
-
-\<div align="center">
-
-\<img src="[https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yeshwanthshaji2006-arch&theme=github_dark](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yeshwanthshaji2006-arch\&theme=github_dark)" width="100%" alt="GitHub profile summary"/>
-
-\<img src="[https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yeshwanthshaji2006-arch&theme=github_dark](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=yeshwanthshaji2006-arch\&theme=github_dark)" width="49%" alt="Repositories by language"/> \<img src="[https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yeshwanthshaji2006-arch&theme=github_dark](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yeshwanthshaji2006-arch\&theme=github_dark)" width="49%" alt="Most used commit languages"/>
-
-\<img src="[https://streak-stats.demolab.com?user=yeshwanthshaji2006-arch&theme=github-dark-blue&hide_border=true](https://streak-stats.demolab.com?user=yeshwanthshaji2006-arch\&theme=github-dark-blue\&hide_border=true)" width="49%" alt="GitHub contribution streak"/> \<img src="[https://leetcard.jacoblin.cool/Yeshwanth1422?theme=dark&font=JetBrains%20Mono&ext=heatmap&border=0](https://leetcard.jacoblin.cool/Yeshwanth1422?theme=dark\&font=JetBrains%20Mono\&ext=heatmap\&border=0)" width="49%" alt="LeetCode statistics"/>
-
-\</div>
-
----
-
-\<div align="center">
-
-*Building practical technology, one system at a time.*
-
-\</div>
+</div>
