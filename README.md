@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Yeshwanth S: AI/ML, Edge AI, Embedded, Web"/>
+<img src="./assets/signal-waves.svg" width="100%" alt="Yeshwanth S: AI/ML, Edge AI, Embedded, Web"/>
 
 <a href="https://www.linkedin.com/in/yeshwanth-shaji-b68a51326"><img src="https://img.shields.io/badge/LinkedIn-00F5FF?style=for-the-badge&logo=linkedin&logoColor=0a0e17&labelColor=00F5FF"/></a>
 <a href="https://leetcode.com/u/Yeshwanth1422/"><img src="https://img.shields.io/badge/LeetCode-E100FF?style=for-the-badge&logo=leetcode&logoColor=white"/></a>
